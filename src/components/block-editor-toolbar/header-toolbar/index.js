@@ -89,7 +89,11 @@ function HeaderToolbar( props ) {
 	] );
 
 	return (
-		<NavigableToolbar className="editor-document-tools edit-post-header-toolbar" aria-label={ toolbarAriaLabel }>
+		<NavigableToolbar
+			className="editor-document-tools edit-post-header-toolbar"
+			aria-label={ toolbarAriaLabel }
+			variant="unstyled"
+		>
 			{ ( inserter || undo || navigation || selectorTool ) && (
 				<div className="editor-document-tools__left edit-post-header-toolbar__left">
 					{ inserter && (
