@@ -59,3 +59,15 @@ test.describe( 'Inserter', () => {
 		await expect( toggle ).toHaveAttribute( 'aria-pressed', 'false' );
 	} );
 } );
+
+test.describe( 'Toolbar', () => {
+	test( 'should not style the document tools as a floating toolbar', async ( { page } ) => {
+		await page.goto( '?path=/story/isolated-block-editor--default' );
+		const iframe = page.frameLocator( '#storybook-preview-iframe' );
+		const toolbar = iframe.locator( '.editor-document-tools' );
+
+		await expect( toolbar ).toHaveClass( /is-unstyled/ );
+		await expect( toolbar ).toHaveCSS( 'border-top-width', '0px' );
+		await expect( toolbar ).toHaveCSS( 'box-shadow', 'none' );
+	} );
+} );
